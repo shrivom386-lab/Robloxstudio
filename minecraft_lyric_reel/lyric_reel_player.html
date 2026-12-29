@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft 3D Vertical Lyric Reel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100vw; height: 100vh;
+    background: #0b0c10;
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* ===== Vertical 9:16 stage (1080x1920 scaled to fit) ===== */
+  .stage {
+    position: relative;
+    width: 1080px; height: 1920px;
+    max-width: 100vw; max-height: 100vh;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+    /* voxel grid backdrop */
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+  }
+
+  /* ===== Audio controls (top, outside safe zone) ===== */
+  .controls {
+    position: absolute; top: 10px; left: 0; right: 0;
+    display: flex; gap: 10px; justify-content: center;
+    z-index: 50;
+  }
+  button, input[type=range] {
+    background: #16213e; color: #fff; border: 1px solid #333;
+    padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px;
+  }
+  button:hover { background: #1f3a5f; }
+  button.active { background: #0f8b8d; border-color: #0f8b8d; }
+  #modeToggle { font-size: 13px; }
+
+  /* ===== Timer (top-right) ===== */
+  .timer {
+    position: absolute; top: 10px; right: 12px;
+    font-family: 'Courier New', monospace; font-size: 16px;
+    color: #0f8b8d; background: rgba(0,0,0,0.4);
+    padding: 4px 10px; border-radius: 4px; z-index: 50;
+  }
+
+  /* ===== Lyric zone — upper-middle safe zone (22%–38% from top) ===== */
+  .lyric-zone {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 22vh;   /* start of safe zone */
+  }
+
+  /* ===== 3D Voxel Lyric Text ===== */
+  .lyric {
+    position: absolute;
+    text-align: center;
+    line-height: 1.25;
+    /* hide by default */
+    opacity: 0; transform: translateZ(0) scale(0.6) rotateX(20deg);
+    pointer-events: none;
+    transition: opacity 0.12s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform, opacity;
+  }
+  .lyric.show {
+    opacity: 1;
+    transform: translateZ(-60px) scale(1) rotateX(0deg);
+  }
+
+  /* 3D voxel effect: multiple offset text-shadows */
+  .lyric .voxel {
+    display: inline-block;
+    font-size: clamp(42px, 8vw, 92px);
+    font-weight: 900;
+    color: #fff8e7;                 /* bright fill */
+    letter-spacing: 2px;
+    /* layered shadows for 3D depth */
+    text-shadow:
+      3px 3px 0px #140c08,   /* dark front depth */
+      6px 6px 0px #140c08,
+      9px 9px 0px #140c08,
+      12px 12px 8px rgba(0,0,0,0.5);
+    filter: drop-shadow(0 0 14px rgba(255,248,231,0.5));
+  }
+
+  /* emphasis words gold */
+  .lyric .voxel.gold { color: #ffd54f; filter: drop-shadow(0 0 16px rgba(255,213,79,0.7)); }
+
+  /* two-line support */
+  .lyric br { line-height: 1.1; }
+
+  /* ===== background decorative elements (minecraft world hint) ===== */
+  .deco {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 30vh;
+    background:
+      linear-gradient(transparent 0%, rgba(15, 118, 141, 0.15) 60%, rgba(15, 118, 141, 0.35) 100%);
+    opacity: 0.6;
+  }
+  .lantern {
+    position: absolute; bottom: 10vh; width: 40px; height: 56px;
+    background: #f28c28; border-radius: 6px; box-shadow: 0 0 20px #f28c28;
+    opacity: 0.7; animation: float 4s ease-in-out infinite;
+  }
+  .lantern:nth-child(2){ left: 20%; bottom: 8vh; animation-delay: 1s; }
+  .lantern:nth-child(3){ right: 20%; bottom: 12vh; animation-delay: 2s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  .hint {
+    position: absolute; bottom: 20px; left: 0; right: 0;
+    text-align: center; color: #64748b; font-size: 13px;
+    padding-bottom: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="controls">
+    <button id="playBtn">▶ प्ले सॉन्ग</button>
+    <button id="modeToggle" class="active">हिंगलिश</button>
+    <button id="recordHint">स्क्रीन रिकॉर्ड करें</button>
+  </div>
+  <div class="timer" id="timer">00:00 / 00:00</div>
+
+  <div class="lyric-zone" id="lyricZone"></div>
+
+  <div class="deco"></div>
+  <div class="lantern"></div>
+  <div class="lantern"></div>
+  <div class="lantern"></div>
+
+  <div class="hint">ब्राउज़र में खोलें → प्ले दबाएं → OBS/स्क्रीन-रिकॉर्डर से वर्टिकल रील रिकॉर्ड करें</div>
+
+  <audio id="song" src="../clip_01_00-01-25_00-01-55.mp3"></audio>
+</div>
+
+<script>
+/* ===================== Synced timeline (from synced_timeline.json) ===================== */
+// Hinglish phrases (verbatim from your SRT, zero invented lines)
+const PHRASES_HINGLISH = [
+  {t:"panchhi se", s:4.065, e:5.565},
+  {t:"chhurakar uska", s:5.615, e:7.115},
+  {t:"ghar tum", s:7.165, e:8.665},
+  {t:"apne ghar", s:8.714, e:10.214},
+  {t:"par le", s:10.264, e:11.764},
+  {t:"aaye ye pyaar ka", s:11.814, e:12.489},
+  {t:"pinjra man", s:13.389, e:14.889},
+  {t:"bhaya hum", s:14.989, e:16.489},
+  {t:"ji bhar", s:16.589, e:18.089},
+  {t:"bhar kar", s:18.190, e:19.690},
+  {t:"muskaye jab", s:19.790, e:21.290},
+  {t:"pyaar hua is pinjre", s:21.390, e:22.090},
+  {t:"se tum kahne", s:22.981, e:24.481},
+  {t:"lage aazaad", s:24.563, e:26.063},
+  {t:"raho hum", s:26.145, e:27.645},
+  {t:"kaise bhulayen pyaar tera", s:27.727, e:29.227},
+];
+
+// Original Devanagari (verbatim from SRT)
+const PHRASES_HINDI = [
+  {t:"पंछी से", s:4.065, e:5.565},
+  {t:"छुड़ाकर उसका", s:5.615, e:7.115},
+  {t:"घर तुम", s:7.165, e:8.665},
+  {t:"अपने घर", s:8.714, e:10.214},
+  {t":"पर ले", s:10.264, e:11.764},
+  {t:"आये ये प्यार का", s:11.814, e:12.489},
+  {t:"पिंजरा मन", s:13.389, e:14.889},
+  {t:"भाया हम", s:14.989, e:16.489},
+  {t:"जी भर", s:16.589, e:18.089},
+  {t:"भर कर", s:18.190, e:19.690},
+  {t:"मुस्काए जब", s:19.790, e:21.290},
+  {t:"प्यार हुआ इस पिंजरे", s:21.390, e:22.090},
+  {t:"से तुम कहने लगे", s:22.981, e:24.481},
+  {t:"आज़ाद रहो", s:24.563, e:26.063},
+  {t:"हम कैसे", s:26.145, e:27.645},
+  {t:"भुलाएं प्यार तेरा", s:27.727, e:29.227},
+];
+
+/* ===================== Emphasis words (gold) ===================== */
+const EMPHASIS = ["pyaar","aazaad","raho","प्यार","आज़ाद","रहो"];
+
+/* ===================== Setup ===================== */
+const zone = document.getElementById('lyricZone');
+const playBtn = document.getElementById('playBtn');
+const modeToggle = document.getElementById('modeToggle');
+const timerEl = document.getElementById('timer');
+const song = document.getElementById('song');
+
+let currentMode = 'HINGLISH'; // 'HINGLISH' | 'HINDI'
+let activeIdx = -1;
+let rafId = null;
+
+function getPhrases(){ return currentMode === 'HINDI' ? PHRASES_HINDI : PHRASES_HINGLISH; }
+
+function fmt(t){
+  const m = Math.floor(t/60); const s = Math.floor(t%60);
+  return m.toString().padStart(2,'0') + ':' + s.toString().padStart(2,'0');
+}
+
+function createLyphEl(p){
+  const el = document.createElement('div');
+  el.className = 'lyric';
+  el.id = 'lyric-' + p.s;
+  // wrap words in spans so emphasis can be gold
+  const html = p.t.split(' ').map(w=>{
+    const emph = EMPHASIS.some(e=> w.toLowerCase().includes(e.toLowerCase()));
+    return '<span class="voxel'+(emph?' gold':'')+'">'+w+'</span>';
+  }).join(' ');
+  el.innerHTML = html;
+  zone.appendChild(el);
+  return el;
+}
+
+const els = getPhrases().map(createLyphEl);
+
+/* ===================== Playback sync ===================== */
+playBtn.addEventListener('click', ()=>{
+  if (song.paused){ song.play(); playBtn.textContent = '⏸ पॉज़'; playBtn.classList.add('active'); }
+  else { song.pause(); playBtn.textContent = '▶ प्ले सॉन्ग'; playBtn.classList.remove('active'); cancelAnimationFrame(rafId); rafId=null; }
+});
+
+song.addEventListener('ended', ()=>{
+  playBtn.textContent = '▶ रीप्ले'; playBtn.classList.remove('active');
+  hideAll(); cancelAnimationFrame(rafId); rafId=null;
+});
+
+function hideAll(){ els.forEach(el=>el.classList.remove('show')); activeIdx=-1; }
+
+function update(){
+  const t = song.currentTime;
+  timerEl.textContent = fmt(t) + ' / ' + fmt(song.duration||30);
+  const phrases = getPhrases();
+  let idx = -1;
+  for (let i=0;i<phrases.length;i++){
+    if (t >= phrases[i].s && t <= phrases[i].e){ idx = i; break; }
+  }
+  if (idx !== activeIdx){
+    els.forEach(el=>el.classList.remove('show'));
+    if (idx>=0){ els[idx].classList.add('show'); }
+    activeIdx = idx;
+  }
+  rafId = requestAnimationFrame(update);
+}
+
+song.addEventListener('play', ()=>{ if(!rafId) rafId = requestAnimationFrame(update); });
+song.addEventListener('pause', ()=>{ cancelAnimationFrame(rafId); rafId=null; });
+
+/* ===================== Mode toggle ===================== */
+modeToggle.addEventListener('click', ()=>{
+  currentMode = currentMode === 'HINGLISH' ? 'HINDI' : 'HINGLISH';
+  modeToggle.textContent = currentMode === 'HINGLISH' ? 'हिंगलिश' : 'हिन्दी';
+  modeToggle.classList.toggle('active');
+  hideAll();
+  // rebuild elements for new language
+  els.forEach(el=>el.remove());
+  const phrases = getPhrases();
+  for (let i=0;i<phrases.length;i++){
+    // reuse timing, new text
+    const p = phrases[i];
+    const el = document.createElement('div');
+    el.className = 'lyric';
+    el.id = 'lyric-' + p.s;
+    const html = p.t.split(' ').map(w=>{
+      const emph = EMPHASIS.some(e=> w.toLowerCase().includes(e.toLowerCase()));
+      return '<span class="voxel'+(emph?' gold':'')+'">'+w+'</span>';
+    }).join(' ');
+    el.innerHTML = html;
+    zone.appendChild(el);
+  }
+  // re-capture
+  els.length = 0;
+  zone.querySelectorAll('.lyric').forEach(el=>els.push(el));
+});
+</script>
+</body>
+</html>

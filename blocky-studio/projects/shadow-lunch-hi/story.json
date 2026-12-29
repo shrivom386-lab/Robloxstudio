@@ -1,0 +1,673 @@
+{
+  "audio": "audio/narration.wav",
+  "width": 720,
+  "height": 960,
+  "names": ["Earth"],
+  "sfx": [],
+  "soundWords": [],
+  "endHoldFrames": 32,
+  "shots": [
+    {
+      "id": "s01-homework",
+      "cue": 0,
+      "set": "bedroom",
+      "look": "BEDROOM_DAY",
+      "shadow": { "focus": [-2.2, 2.6, -2.4], "extent": 15 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-0.5, -0.7], "yaw": 0, "scale": 1,
+          "prop": "notebook",
+          "clips": [{ "clip": "presentBoth", "at": 0 }],
+          "faces": [{ "f": 0, "v": "bigHappy" }, { "f": 36, "v": "neutralTalk" }],
+          "look": [-0.045, 0.0]
+        },
+        {
+          "character": "shadow", "pos": [-4.2, -4.9], "yaw": 0, "scale": 1.15,
+          "clips": [{ "clip": "leanIn", "word": 18 }, { "clip": "chomp", "word": 42 }],
+          "faces": [{ "f": 0, "v": "shadowSmug" }, { "f": 42, "v": "shadowHungry" }, { "f": 58, "v": "shadowHappy" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          { "u": 0, "pos": [1.2, 4.6, 12.4], "target": [-2.2, 3.6, -2.4] },
+          { "u": 1, "pos": [0.8, 4.6, 11.2], "target": [-2.2, 3.8, -2.4] }
+        ]
+      },
+      "sfx": [{ "type": "pop_soft_in", "at": 0 }, { "type": "whoosh_quick", "word": 42 }]
+    },
+    {
+      "id": "s02-shadow-dives",
+      "cue": 9,
+      "set": "bedroom",
+      "look": "BEDROOM_DAY",
+      "shadow": { "focus": [-1.8, 2.6, -2.6], "extent": 15 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-0.5, -0.7], "yaw": 0, "scale": 1,
+          "prop": "notebook",
+          "clips": [{ "clip": "presentBoth", "at": 0 }],
+          "faces": [{ "f": 0, "v": "bigHappy" }, { "f": 6, "v": "blank" }, { "f": 13, "v": "hollowShock" }],
+          "look": [-0.05, 0.0]
+        },
+        {
+          "character": "shadow", "pos": [-4.6, -4.6], "yaw": 0, "scale": 1.15,
+          "path": [{ "f": 0, "pos": [-4.6, -4.6] }, { "f": 10, "pos": [-4.2, -4.0] }, { "f": 24, "pos": [-2.6, -2.4] }],
+          "clips": [{ "clip": "chomp", "at": 8 }],
+          "faces": [{ "f": 0, "v": "shadowHungry" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          { "u": 0, "pos": [1.6, 4.4, 12.0], "target": [-1.9, 3.8, -2.4] },
+          { "u": 1, "pos": [0.9, 4.5, 10.6], "target": [-1.9, 3.8, -2.4] }
+        ]
+      },
+      "sfx": [{ "type": "whoosh_short", "at": 6 }, { "type": "pop_c", "word": 11 }]
+    },
+    {
+      "id": "s03-maths-slurp",
+      "cue": 13,
+      "set": "bedroom",
+      "look": "BEDROOM_DAY",
+      "shadow": { "focus": [-1.5, 2.6, -1.6], "extent": 14 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-0.5, -0.7], "yaw": 0, "scale": 1,
+          "prop": "notebook", "propOffWord": 14,
+          "clips": [{ "clip": "presentBoth", "at": 0 }],
+          "faces": [{ "f": 0, "v": "hollowShock" }, { "f": 21, "v": "blank" }, { "f": 33, "v": "worried" }],
+          "look": [-0.045, 0.0]
+        },
+        {
+          "character": "shadow", "pos": [-2.3, -1.9], "yaw": 0, "scale": 1.1,
+          "clips": [{ "clip": "patBelly", "at": 14 }],
+          "faces": [{ "f": 0, "v": "shadowHungry" }, { "f": 9, "v": "shadowHappy" }, { "f": 26, "v": "shadowGiggle" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          { "u": 0, "pos": [-0.2, 4.4, 11.4], "target": [-1.5, 3.8, -1.6] },
+          { "u": 1, "pos": [-0.6, 4.4, 10.4], "target": [-1.5, 3.8, -1.6] }
+        ]
+      },
+      "vfx": [
+        { "type": "crumbs", "pos": [-0.85, 3.3, 0.66], "count": 16, "at": 5, "life": 24, "size": 0.36, "speed": 0.42, "up": 0.28, "colors": ["#2f6fd6", "#ffffff", "#e8eef7", "#ffd23f"] }
+      ],
+      "sfx": [{ "type": "whoosh_quick", "at": 2 }, { "type": "pop", "word": 14 }, { "type": "pop_soft", "word": 24 }]
+    },
+    {
+      "id": "s04-school-hall",
+      "cue": 18,
+      "set": "schoolHall",
+      "look": "SCHOOL_HALL",
+      "sound": "whoosh",
+      "shadow": { "focus": [-1.4, 3.0, -4.0], "extent": 16 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-0.8, -1.6], "yaw": 0, "scale": 1,
+          "faces": [{ "f": 0, "v": "nervous" }],
+          "look": [-0.05, 0.015]
+        },
+        {
+          "character": "shadow", "pos": [-2.4, -5.6], "yaw": 0, "scale": 2.0,
+          "clips": [{ "clip": "chomp", "at": 5 }],
+          "faces": [{ "f": 0, "v": "shadowSmug" }, { "f": 9, "v": "shadowHungry" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 56,
+        "keys": [
+          { "u": 0, "pos": [2.6, 4.0, 14.4], "target": [-0.6, 3.5, -4.0] },
+          { "u": 1, "pos": [2.0, 4.6, 12.6], "target": [-0.4, 4.4, -4.6] }
+        ]
+      },
+      "sfx": [{ "type": "transition", "at": 0, "gain": -4 }, { "type": "whoosh_short", "at": 5 }]
+    },
+    {
+      "id": "s05-detention-slip",
+      "cue": 21,
+      "set": "schoolHall",
+      "look": "SCHOOL_HALL",
+      "shadow": { "focus": [-1.8, 3.2, -2.6], "extent": 15 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-0.5, -1.5], "yaw": 0, "scale": 1,
+          "prop": "slip", "propOffWord": 22,
+          "faces": [{ "f": 0, "v": "nervous" }, { "f": 14, "v": "worried" }, { "f": 18, "v": "hollowShock" }],
+          "look": [-0.045, 0.02]
+        },
+        {
+          "character": "shadow", "pos": [-2.6, -4.8], "yaw": 0, "scale": 1.75,
+          "clips": [{ "clip": "reachForward", "at": 4 }, { "clip": "chomp", "at": 18 }],
+          "faces": [{ "f": 0, "v": "shadowSmug" }, { "f": 18, "v": "shadowHungry" }, { "f": 29, "v": "shadowHappy" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          { "u": 0, "pos": [1.2, 4.8, 11.8], "target": [-1.8, 4.3, -2.6] },
+          { "u": 1, "pos": [0.6, 4.8, 10.6], "target": [-1.8, 4.3, -2.6] }
+        ]
+      },
+      "vfx": [
+        { "type": "crumbs", "pos": [-0.75, 3.1, -0.1], "count": 14, "at": 18, "life": 20, "size": 0.32, "speed": 0.5, "up": 0.3, "colors": ["#fff8ec", "#d6453a", "#f4efe2", "#b3261e"] }
+      ],
+      "sfx": [{ "type": "whoosh_quick", "word": 22 }, { "type": "pop_b", "word": 22 }, { "type": "pop_soft", "word": 29 }]
+    },
+    {
+      "id": "s06-principal-wig",
+      "cue": 24,
+      "set": "schoolHall",
+      "look": "SCHOOL_HALL",
+      "shadow": { "focus": [-0.8, 3.3, -3.0], "extent": 16 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-1.0, -1.2], "yaw": 0, "scale": 1,
+          "clips": [{ "clip": "handGasp", "word": 27 }],
+          "faces": [{ "f": 0, "v": "worried" }, { "f": 36, "v": "hollowShock" }],
+          "look": [0.04, -0.02]
+        },
+        {
+          "character": "principal", "pos": [2.1, -2.6], "yaw": -10, "scale": 1,
+          "clips": [{ "clip": "recoil", "at": 40 }],
+          "faces": [{ "f": 0, "v": "angryFrown" }, { "f": 24, "v": "mouthSmall" }, { "f": 28, "v": "hollowShock" }, { "f": 36, "v": "blank" }],
+          "look": [-0.04, -0.02]
+        },
+        {
+          "character": "shadow", "pos": [-3.2, -5.2], "yaw": 0, "scale": 2.0,
+          "clips": [{ "clip": "chomp", "at": 35 }],
+          "faces": [{ "f": 0, "v": "shadowSmug" }, { "f": 18, "v": "shadowHungry" }, { "f": 38, "v": "shadowHappy" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          { "u": 0, "pos": [0.8, 4.7, 17.0], "target": [-0.6, 3.9, -3.0] },
+          { "u": 1, "pos": [0.2, 4.7, 15.8], "target": [-0.2, 4.0, -3.0] }
+        ]
+      },
+      "vfx": [
+        {
+          "type": "tongue", "from": [-3.2, 8.3, -3.95], "to": [2.05, 5.02, -2.35],
+          "radius": 0.26, "color": "#ff7fa8", "glow": 0.45,
+          "t0": 13, "t1": 23, "t2": 27, "t3": 35, "until": 36, "wobble": 0.35
+        },
+        {
+          "type": "props",
+          "items": [
+            { "shape": "box", "pos": [2.11, 5.05, -2.6], "size": [1.78, 0.5, 1.78], "color": "#6b4a2e", "rough": 0.95, "until": 36, "to": [-3.2, 8.2, -3.85], "t0": 26, "t1": 35, "ease": "easeInCubic", "arc": 1.0, "scaleTo": 0.12 },
+            { "shape": "box", "pos": [1.99, 5.15, -1.99], "size": [1.5, 0.38, 0.5], "color": "#7a5230", "rough": 0.95, "rotZ": -5, "until": 36, "to": [-3.2, 8.2, -3.85], "t0": 26, "t1": 35, "ease": "easeInCubic", "arc": 1.0, "scaleTo": 0.12 },
+            { "shape": "box", "pos": [2.985, 4.85, -2.32], "size": [0.4, 0.9, 0.95], "color": "#6b4a2e", "rough": 0.95, "until": 36, "to": [-3.2, 8.2, -3.85], "t0": 26, "t1": 35, "ease": "easeInCubic", "arc": 1.0, "scaleTo": 0.12 },
+            { "shape": "box", "pos": [1.173, 4.85, -2.64], "size": [0.4, 0.9, 0.95], "color": "#6b4a2e", "rough": 0.95, "until": 36, "to": [-3.2, 8.2, -3.85], "t0": 26, "t1": 35, "ease": "easeInCubic", "arc": 1.0, "scaleTo": 0.12 },
+            { "shape": "box", "pos": [2.25, 4.78, -3.44], "size": [1.7, 0.95, 0.42], "color": "#5b3a22", "rough": 0.95, "until": 36, "to": [-3.2, 8.2, -3.85], "t0": 26, "t1": 35, "ease": "easeInCubic", "arc": 1.0, "scaleTo": 0.12 },
+            { "shape": "star", "pos": [1.85, 5.65, -2.15], "size": [0.3, 0.08], "color": "#fff3b0", "from": 36, "until": 55, "popIn": true, "popDur": 6, "spin": 140 },
+            { "shape": "star", "pos": [2.6, 5.28, -2.05], "size": [0.19, 0.06], "color": "#ffffff", "from": 39, "until": 55, "popIn": true, "popDur": 5, "spin": -110 },
+            { "shape": "star", "pos": [1.3, 5.3, -2.0], "size": [0.16, 0.05], "color": "#ffe27a", "from": 42, "until": 55, "popIn": true, "popDur": 5, "spin": 90 }
+          ]
+        }
+      ],
+      "sfx": [{ "type": "whoosh_air", "at": 13 }, { "type": "pop_soft_in", "word": 26 }, { "type": "whoosh_quick", "at": 26 }, { "type": "pop", "word": 27 }, { "type": "pop_c", "at": 38 }]
+    },
+    {
+      "id": "s07-zoo-bus",
+      "cue": 30,
+      "set": "zooGate",
+      "look": "ZOO_DAY",
+      "sound": "whoosh",
+      "shadow": { "focus": [0.8, 3.0, -4.0], "extent": 22 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-4.6, 0.6], "yaw": 12, "scale": 1,
+          "clips": [{ "clip": "handUpQuick", "word": 33 }],
+          "faces": [{ "f": 0, "v": "worried" }, { "f": 13, "v": "scream" }],
+          "look": [0.045, -0.02]
+        },
+        {
+          "character": "shadow", "pos": [-2.4, -6.2], "yaw": 0, "scale": 2.5,
+          "clips": [{ "clip": "leanIn", "word": 32 }],
+          "faces": [{ "f": 0, "v": "shadowSmug" }, { "f": 13, "v": "shadowAngry" }, { "f": 34, "v": "shadowHappy" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 56,
+        "keys": [
+          { "u": 0, "pos": [3.4, 6.0, 26.0], "target": [0.4, 6.2, -6.0] },
+          { "u": 1, "pos": [2.8, 6.6, 23.0], "target": [0.4, 6.4, -6.0] }
+        ]
+      },
+      "vfx": [
+        { "type": "schoolBus", "pos": [3.4, 0, -3.0], "yaw": 0, "length": 11.5, "width": 4.2, "height": 4.4, "appear": 15, "until": 42 }
+      ],
+      "sfx": [{ "type": "transition", "at": 0, "gain": -4 }, { "type": "whoosh_short", "word": 33 }, { "type": "riser", "at": 42, "lead": 1.84, "gain": -3 }]
+    },
+    {
+      "id": "s08-bus-honk",
+      "cue": 35,
+      "set": "zooGate",
+      "look": "ZOO_DAY",
+      "shadow": { "focus": [0.2, 4.0, -4.4], "extent": 22 },
+      "actors": [
+        {
+          "character": "kid", "pos": [-4.6, 0.6], "yaw": 12, "scale": 1,
+          "clips": [{ "clip": "coverEars", "at": 0 }],
+          "faces": [{ "f": 0, "v": "hollowShock" }],
+          "look": [0.03, -0.02]
+        },
+        {
+          "character": "shadow", "pos": [-1.6, -5.6], "yaw": 0, "scale": 2.5,
+          "clips": [{ "clip": "gulp", "at": 4 }],
+          "faces": [{ "f": 0, "v": "shadowHungry" }, { "f": 6, "v": "shadowHappy" }, { "f": 13, "v": "shadowSmug" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 52,
+        "keys": [
+          { "u": 0, "pos": [2.6, 6.0, 22.0], "target": [-0.6, 6.6, -5.8] },
+          { "u": 1, "pos": [2.2, 6.3, 21.0], "target": [-0.6, 6.8, -5.8] }
+        ],
+        "shake": [{ "f0": 6, "f1": 12, "ampDeg": [0.55, 0.4], "mode": "alt", "bursts": 3 }]
+      },
+      "vfx": [
+        {
+          "type": "schoolBus", "pos": [3.4, 0, -3.0], "yaw": 0, "length": 11.5, "width": 4.2, "height": 4.4, "until": 8,
+          "suck": { "t0": 0, "t1": 6, "to": [-1.6, 10.15, -4.15], "scaleTo": 0.08, "ease": "easeInCubic", "arc": 0.5 }
+        },
+        {
+          "type": "bubble", "text": "हॉन्क!", "pos": [1.2, 12.4, -1.6], "size": 5.6, "tailX": 0.09,
+          "from": 6, "until": 20, "popDur": 5, "popEase": "backOut",
+          "fill": "#fff8d6", "stroke": "#14141c", "accent": "#f2b81e", "color": "#14141c", "fontSize": 128, "rotZ": -4
+        }
+      ],
+      "sfx": [{ "type": "bell_pop", "at": 6 }]
+    },
+    {
+      "id": "s09-moon-earth",
+      "cue": 38,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "sound": "hit",
+      "shadow": { "focus": [-0.6, 4.0, -5.0], "extent": 26 },
+      "actors": [
+        {
+          "character": "kid", "pos": [4.7, 1.1], "yaw": 0, "scale": 1,
+          "faces": [{ "f": 0, "v": "hollowShock" }],
+          "look": [-0.05, -0.03]
+        },
+        {
+          "character": "shadow", "pos": [-1.6, -6.0], "yaw": 0, "scale": 3.0,
+          "clips": [{ "clip": "reachHigh", "at": 3 }],
+          "faces": [{ "f": 0, "v": "shadowHungry" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 57,
+        "keys": [
+          { "u": 0, "pos": [3.0, 5.6, 19.6], "target": [-0.4, 7.2, -4.8] },
+          { "u": 1, "pos": [2.4, 6.2, 17.6], "target": [-0.4, 7.6, -5.0] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        { "type": "earth", "pos": [-7.2, 16, -24], "size": 10.4, "glow": 0.4, "from": 0 }
+      ],
+      "sfx": [{ "type": "transition", "at": 0, "gain": -4 }, { "type": "pop_b", "at": 0 }, { "type": "whoosh_short", "at": 3 }]
+    },
+    {
+      "id": "s10-earth-swallowed",
+      "cue": 42,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [-0.6, 4.0, -5.0], "extent": 26 },
+      "actors": [
+        {
+          "character": "kid", "pos": [4.7, 1.1], "yaw": 0, "scale": 1,
+          "faces": [{ "f": 0, "v": "hollowShock" }, { "f": 12, "v": "blank" }],
+          "look": [-0.04, -0.02],
+          "blink": false
+        },
+        {
+          "character": "shadow", "pos": [-1.6, -6.0], "yaw": 0, "scale": 3.0,
+          "clips": [{ "clip": "chomp", "at": 0 }],
+          "faces": [{ "f": 0, "v": "shadowHungry" }, { "f": 12, "v": "shadowHappy" }, { "f": 24, "v": "shadowGiggle" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 56,
+        "keys": [
+          { "u": 0, "pos": [2.8, 5.8, 18.4], "target": [-0.2, 6.9, -4.8] },
+          { "u": 1, "pos": [2.2, 6.2, 16.6], "target": [-0.2, 7.2, -5.0] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        {
+          "type": "earth", "pos": [-7.2, 16, -24], "to": [-1.6, 12.4, -4.2], "size": 10.4, "glow": 0.4,
+          "t0": 0, "t1": 11, "ease": "easeInCubic", "arc": 0.6, "scaleTo": 0.12, "until": 12
+        },
+        { "type": "crumbs", "pos": [4.0, 6.4, 1.0], "count": 13, "at": 11, "shape": "sphere", "life": 32, "size": 0.3, "speed": 0.32, "up": 0.16, "gravity": 0.0, "glow": 0.35, "colors": ["#3f9a55", "#4fae5f", "#2f84e4", "#d9c15c", "#ffffff"] },
+        { "type": "crumbs", "pos": [5.6, 7.6, 0.4], "count": 9, "at": 14, "shape": "sphere", "life": 28, "size": 0.24, "speed": 0.28, "up": 0.14, "gravity": 0.0, "glow": 0.35, "colors": ["#4fae5f", "#2f84e4", "#f4f8ff", "#d9c15c"] }
+      ],
+      "sfx": [{ "type": "whoosh_air", "at": 0, "gain": -1 }, { "type": "whoosh_quick", "at": 11 }, { "type": "pop", "at": 12 }]
+    },
+    {
+      "id": "s11-still-hungry",
+      "cue": 46,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [0.3, 4.0, -4.6], "extent": 22 },
+      "actors": [
+        {
+          "character": "kid", "pos": [3.9, 0.6], "yaw": 0, "scale": 1,
+          "clips": [{ "clip": "handUpQuick", "at": 3 }, { "clip": "recoil", "at": 38 }],
+          "faces": [{ "f": 0, "v": "worried" }, { "f": 22, "v": "nervous" }, { "f": 40, "v": "hollowShock" }],
+          "look": [-0.04, 0.0]
+        },
+        {
+          "character": "shadow", "pos": [0.0, -5.4], "yaw": 0, "scale": 2.1,
+          "clips": [{ "clip": "patBelly", "at": 2 }],
+          "faces": [{ "f": 0, "v": "shadowHappy" }, { "f": 18, "v": "shadowSheepish" }, { "f": 45, "v": "shadowSmug" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 54,
+        "keys": [
+          { "u": 0, "pos": [2.6, 6.0, 17.0], "target": [0.5, 6.2, -3.8] },
+          { "u": 1, "pos": [2.2, 6.2, 16.0], "target": [0.5, 6.4, -3.8] }
+        ],
+        "shake": [{ "f0": 14, "f1": 44, "ampDeg": [0.6, 0.45], "mode": "random", "bursts": 5 }]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        {
+          "type": "props",
+          "items": [
+            { "shape": "star", "pos": [0.1, 9.2, -3.7], "to": [2.8, 12.6, -2.8], "t0": 38, "t1": 51, "ease": "easeOutCubic", "arc": 0.3, "scaleTo": 0.55, "size": [0.64, 0.16], "color": "#ffe066", "glowIntensity": 1.6, "from": 38, "until": 55, "popIn": true, "popDur": 4, "spin": 180 }
+          ]
+        }
+      ],
+      "sfx": [{ "type": "whoosh_short", "at": 3 }, { "type": "riser", "word": 50, "lead": 1.5, "gain": -7 }, { "type": "pop_b", "word": 50 }, { "type": "bell_pop", "at": 40, "gain": -4 }]
+    },
+    {
+      "id": "s12-points-at-kid",
+      "cue": 52,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [0.8, 4.0, -3.6], "extent": 22 },
+      "actors": [
+        {
+          "character": "kid", "pos": [3.2, 0.3], "yaw": 0, "scale": 1,
+          "clips": [{ "clip": "pointSelf", "word": 53 }],
+          "faces": [{ "f": 0, "v": "blank" }, { "f": 5, "v": "worried" }],
+          "look": [-0.04, -0.01]
+        },
+        {
+          "character": "shadow", "pos": [-1.2, -4.8], "yaw": 0, "scale": 2.2,
+          "clips": [{ "clip": "turnToKid", "at": 3 }, { "clip": "pointGiant", "at": 9 }],
+          "faces": [{ "f": 0, "v": "shadowNeutral" }, { "f": 5, "v": "shadowSmug" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          { "u": 0, "pos": [2.2, 6.2, 15.2], "target": [0.8, 5.6, -2.8] },
+          { "u": 1, "pos": [1.8, 6.2, 14.6], "target": [0.8, 5.7, -2.8] }
+        ]
+      },
+      "vfx": [{ "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 }],
+      "sfx": [{ "type": "whoosh_air", "at": 3 }, { "type": "whoosh_quick", "at": 5 }, { "type": "pop_c", "at": 9 }]
+    },
+    {
+      "id": "s13-boring-homework",
+      "cue": 57,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [0.8, 4.0, -3.6], "extent": 22 },
+      "actors": [
+        {
+          "character": "kid", "pos": [3.2, 0.3], "yaw": 0, "scale": 1,
+          "clips": [{ "clip": "shrugOut", "at": 5 }],
+          "faces": [{ "f": 0, "v": "worried" }, { "f": 11, "v": "blank" }],
+          "look": [-0.04, -0.01]
+        },
+        {
+          "character": "shadow", "pos": [-0.2, -4.8], "yaw": 0, "scale": 2.1,
+          "clips": [{ "clip": "shrugOut", "at": 2 }],
+          "faces": [{ "f": 0, "v": "shadowFlat" }, { "f": 11, "v": "shadowSmug" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          { "u": 0, "pos": [2.2, 6.2, 15.2], "target": [0.8, 5.6, -2.8] },
+          { "u": 1, "pos": [1.8, 6.2, 14.6], "target": [0.8, 5.7, -2.8] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        { "type": "crumbs", "pos": [-3.4, 8.3, -2.9], "count": 8, "at": 6, "life": 18, "size": 0.26, "speed": 0.36, "up": 0.2, "gravity": -0.012, "colors": ["#fffdf6", "#e8eef7", "#ffd23f", "#2f6fd6"] },
+        {
+          "type": "props",
+          "items": [
+            { "shape": "box", "pos": [-4.0, 7.6, -2.5], "to": [4.2, 10.2, 2.0], "t0": 6, "t1": 25, "ease": "easeOutQuad", "arc": 1.4, "size": [0.74, 0.52, 0.06], "color": "#fffdf6", "spin": 260, "rotZ": 15, "scaleTo": 0.55 },
+            { "shape": "box", "pos": [-4.15, 7.5, -2.4], "to": [4.5, 10.6, 2.2], "t0": 7, "t1": 25, "ease": "easeOutQuad", "arc": 1.8, "size": [0.42, 0.3, 0.05], "color": "#ffd23f", "spin": -340, "rotX": 25, "scaleTo": 0.5 }
+          ]
+        }
+      ],
+      "sfx": [{ "type": "whoosh_short", "at": 6 }, { "type": "pop_soft", "at": 11 }]
+    },
+    {
+      "id": "s14-boring-bubble",
+      "cue": 60,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [0.2, 5.0, -4.0], "extent": 20 },
+      "actors": [
+        {
+          "character": "kid", "pos": [2.7, -1.2], "yaw": 0, "scale": 1,
+          "faces": [{ "f": 0, "v": "blank" }],
+          "look": [-0.05, -0.02]
+        },
+        {
+          "character": "shadow", "pos": [-1.4, -4.6], "yaw": 0, "scale": 2.0,
+          "faces": [{ "f": 0, "v": "shadowSmug" }, { "f": 13, "v": "shadowGiggle" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 44,
+        "keys": [
+          { "u": 0, "pos": [1.2, 8.6, 12.4], "target": [0.4, 8.6, -3.0] },
+          { "u": 1, "pos": [1.0, 8.7, 12.0], "target": [0.4, 8.7, -3.0] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        {
+          "type": "bubble", "text": "होमवर्क\nबोरिंग है!", "pos": [1.3, 11.05, -1.6], "size": 4.6, "tailX": 0.05,
+          "from": 0, "until": 23, "popDur": 5, "popEase": "backOut",
+          "fill": "#fffdf2", "stroke": "#14141c", "accent": "#8b5cf6", "color": "#14141c", "fontSize": 120, "rotZ": 2
+        }
+      ],
+      "sfx": [{ "type": "bell_pop", "at": 0, "gain": -3 }]
+    },
+    {
+      "id": "s15-dessert-napkin",
+      "cue": 63,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [-0.2, 5.0, -4.0], "extent": 24 },
+      "actors": [
+        {
+          "character": "kid", "pos": [3.9, 0.4], "yaw": 0, "scale": 1,
+          "clips": [{ "clip": "recoil", "word": 64 }],
+          "faces": [{ "f": 0, "v": "worried" }, { "f": 7, "v": "hollowShock" }],
+          "look": [-0.045, -0.02]
+        },
+        {
+          "character": "shadow", "pos": [-0.9, -4.8], "yaw": 0, "scale": 2.3,
+          "clips": [{ "clip": "armsUp", "at": 0 }],
+          "faces": [{ "f": 0, "v": "shadowSmile" }, { "f": 7, "v": "shadowHappy" }, { "f": 23, "v": "shadowGiggle" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 52,
+        "keys": [
+          { "u": 0, "pos": [1.4, 7.4, 18.6], "target": [0.3, 6.6, -4.0] },
+          { "u": 1, "pos": [0.9, 8.0, 17.2], "target": [0.3, 7.2, -4.0] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        {
+          "type": "props",
+          "items": [
+            { "shape": "box", "pos": [-0.9, 8.2, -3.36], "size": [3.3, 2.3, 0.14], "color": "#fffdf6", "rough": 0.9, "rotX": -3, "from": 0, "popIn": true, "popDur": 4 },
+            { "shape": "box", "pos": [-0.9, 9.33, -3.35], "size": [3.4, 0.26, 0.16], "color": "#d9312a", "rough": 0.85, "from": 0, "popIn": true, "popDur": 4 },
+            { "shape": "box", "pos": [-0.9, 7.06, -3.35], "size": [3.4, 0.22, 0.16], "color": "#d9312a", "rough": 0.85, "from": 0, "popIn": true, "popDur": 4 },
+            { "shape": "box", "pos": [-0.9, 6.92, -3.38], "size": [1.4, 1.4, 0.11], "color": "#d9312a", "rough": 0.85, "rotZ": 45, "from": 0, "popIn": true, "popDur": 4 },
+            { "shape": "box", "pos": [-0.9, 7.0, -3.37], "size": [1.35, 1.35, 0.13], "color": "#fffdf6", "rough": 0.9, "rotZ": 45, "from": 0, "popIn": true, "popDur": 4 },
+            { "shape": "box", "pos": [-0.9, 9.55, -4.35], "size": [2.35, 0.24, 1.75], "color": "#d9312a", "rough": 0.85, "from": 0, "popIn": true, "popDur": 4 },
+            { "shape": "cyl", "pos": [-5.76, 13.85, -3.22], "to": [-5.76, 14.2, -3.22], "t0": 2, "t1": 10, "ease": "backOut", "size": [0.16, 3.3, 0.13], "color": "#e8edf3", "metal": 0.6, "rough": 0.3, "from": 0, "popIn": true, "popDur": 6, "seg": 18 },
+            { "shape": "sphere", "pos": [-5.76, 15.05, -3.2], "to": [-5.76, 15.4, -3.2], "t0": 2, "t1": 10, "ease": "backOut", "size": [1.3, 1.7, 0.55], "color": "#dfe6ee", "metal": 0.65, "rough": 0.25, "from": 0, "popIn": true, "popDur": 6 },
+            { "shape": "cyl", "pos": [3.96, 13.6, -3.22], "to": [3.96, 13.95, -3.22], "t0": 2, "t1": 10, "ease": "backOut", "size": [0.16, 2.9, 0.13], "color": "#e8edf3", "metal": 0.6, "rough": 0.3, "from": 0, "popIn": true, "popDur": 6, "seg": 18 },
+            { "shape": "box", "pos": [3.96, 15.0, -3.22], "to": [3.96, 15.35, -3.22], "t0": 2, "t1": 10, "ease": "backOut", "size": [1.3, 0.42, 0.2], "color": "#dfe6ee", "metal": 0.65, "rough": 0.25, "from": 0, "popIn": true, "popDur": 6 },
+            { "shape": "box", "pos": [3.5, 15.55, -3.22], "to": [3.5, 15.9, -3.22], "t0": 2, "t1": 10, "ease": "backOut", "size": [0.2, 0.95, 0.18], "color": "#dfe6ee", "metal": 0.65, "rough": 0.25, "from": 0, "popIn": true, "popDur": 6 },
+            { "shape": "box", "pos": [3.96, 15.55, -3.22], "to": [3.96, 15.9, -3.22], "t0": 2, "t1": 10, "ease": "backOut", "size": [0.2, 0.95, 0.18], "color": "#dfe6ee", "metal": 0.65, "rough": 0.25, "from": 0, "popIn": true, "popDur": 6 },
+            { "shape": "box", "pos": [4.42, 15.55, -3.22], "to": [4.42, 15.9, -3.22], "t0": 2, "t1": 10, "ease": "backOut", "size": [0.2, 0.95, 0.18], "color": "#dfe6ee", "metal": 0.65, "rough": 0.25, "from": 0, "popIn": true, "popDur": 6 }
+          ]
+        }
+      ],
+      "sfx": [{ "type": "pop_b", "at": 0 }, { "type": "whoosh_short", "at": 3 }, { "type": "pop_c", "word": 64 }, { "type": "bell_pop", "word": 65, "gain": -5 }]
+    },
+    {
+      "id": "s16-shows-test",
+      "cue": 66,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [0.6, 4.5, -2.8], "extent": 24 },
+      "actors": [
+        {
+          "character": "kid", "pos": [2.4, 0.2], "yaw": 0, "scale": 1,
+          "prop": "test",
+          "clips": [{ "clip": "presentBoth", "at": 2 }],
+          "faces": [{ "f": 0, "v": "worried" }],
+          "look": [-0.035, 0.0]
+        },
+        {
+          "character": "shadow", "pos": [-1.8, -4.4], "yaw": 0, "scale": 2.15,
+          "clips": [{ "clip": "leanIn", "at": 3 }],
+          "faces": [{ "f": 0, "v": "shadowNeutral" }, { "f": 7, "v": "shadowCurious" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          { "u": 0, "pos": [1.0, 6.0, 15.6], "target": [0.3, 4.9, -2.8] },
+          { "u": 1, "pos": [0.8, 6.1, 14.8], "target": [0.3, 5.0, -2.8] }
+        ]
+      },
+      "vfx": [{ "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 }],
+      "sfx": [{ "type": "pop_soft", "at": 2 }, { "type": "whoosh_quick", "at": 7 }]
+    },
+    {
+      "id": "s17-tongue-test",
+      "cue": 69,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "shadow": { "focus": [0.6, 4.5, -2.8], "extent": 24 },
+      "actors": [
+        {
+          "character": "kid", "pos": [2.52, 0.02], "yaw": 0, "scale": 1,
+          "prop": "test",
+          "clips": [{ "clip": "presentBoth", "at": 0 }, { "clip": "pullBack", "at": 14 }],
+          "faces": [{ "f": 0, "v": "worried" }, { "f": 14, "v": "grittedAngry" }],
+          "look": [-0.03, 0.0]
+        },
+        {
+          "character": "shadow", "pos": [-1.8, -4.4], "yaw": 0, "scale": 2.15,
+          "clips": [{ "clip": "leanIn", "at": 0 }],
+          "faces": [{ "f": 0, "v": "shadowPuppy" }, { "f": 2, "v": "shadowHungry" }, { "f": 16, "v": "shadowPuppy" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          { "u": 0, "pos": [0.9, 6.1, 15.2], "target": [0.3, 5.1, -2.8] },
+          { "u": 1, "pos": [0.6, 6.1, 14.4], "target": [0.3, 5.2, -2.8] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        {
+          "type": "tongue", "from": [-1.8, 8.16, -1.87], "to": [3.3, 4.3, 1.45],
+          "radius": 0.3, "color": "#ff7fa8", "glow": 0.45,
+          "t0": 1, "t1": 12, "t2": 14, "t3": 22, "until": 23, "wobble": 0.4
+        }
+      ],
+      "sfx": [{ "type": "whoosh_air", "at": 1, "gain": -2 }, { "type": "whoosh_quick", "at": 14 }, { "type": "pop_soft", "at": 16 }]
+    },
+    {
+      "id": "s18-should-i-feed-it",
+      "cue": 71,
+      "set": "moonSurface",
+      "look": "MOON_SPACE",
+      "sound": "hit",
+      "shadow": { "focus": [-0.2, 3.4, -0.8], "extent": 16 },
+      "actors": [
+        {
+          "character": "kid", "pos": [0.6, 1.2], "yaw": 0, "scale": 1,
+          "prop": "test",
+          "clips": [{ "clip": "shrugOut", "at": 2 }],
+          "faces": [{ "f": 0, "v": "nervous" }],
+          "look": [0.0, 0.01]
+        },
+        {
+          "character": "shadow", "pos": [-2.0, -2.4], "yaw": 0, "scale": 1.55,
+          "clips": [{ "clip": "drool", "at": 0 }],
+          "faces": [{ "f": 0, "v": "shadowDrool" }],
+          "blink": false
+        }
+      ],
+      "camera": {
+        "fov": 47,
+        "keys": [
+          { "u": 0, "pos": [1.3, 4.9, 12.8], "target": [0.1, 3.7, -0.8] },
+          { "u": 1, "pos": [1.0, 4.8, 12.2], "target": [0.1, 3.6, -0.8] }
+        ]
+      },
+      "vfx": [
+        { "type": "stars", "count": 600, "radius": 420, "size": 6, "turn": 0.0005 },
+        {
+          "type": "props",
+          "items": [
+            { "shape": "cyl", "pos": [-2.02, 4.85, -1.2], "size": [0.12, 2.9, 0.08], "color": "#a8e2ff", "glow": 0.6, "glowColor": "#bfe9ff", "rough": 0.2, "opacity": 0.82, "castShadow": false, "seg": 14 },
+            { "shape": "cyl", "pos": [-2.22, 5.15, -1.16], "size": [0.07, 2.1, 0.05], "color": "#a8e2ff", "glow": 0.6, "glowColor": "#bfe9ff", "rough": 0.2, "opacity": 0.75, "castShadow": false, "seg": 12 },
+            { "shape": "sphere", "pos": [-2.02, 3.38, -1.18], "size": [0.4, 0.5, 0.36], "color": "#a8e2ff", "glow": 0.65, "glowColor": "#bfe9ff", "rough": 0.2, "opacity": 0.85, "castShadow": false },
+            { "shape": "sphere", "pos": [-2.02, 3.3, -1.18], "to": [-2.02, 2.1, -1.12], "t0": 14, "t1": 24, "ease": "easeInCubic", "size": [0.2, 0.26, 0.2], "color": "#bfe9ff", "glow": 0.7, "glowColor": "#bfe9ff", "rough": 0.2, "opacity": 0.85, "from": 14, "until": 25, "castShadow": false },
+            { "shape": "sphere", "pos": [-2.02, 3.3, -1.18], "to": [-2.02, 1.9, -1.1], "t0": 26, "t1": 37, "ease": "easeInCubic", "size": [0.22, 0.28, 0.22], "color": "#bfe9ff", "glow": 0.7, "glowColor": "#bfe9ff", "rough": 0.2, "opacity": 0.85, "from": 26, "until": 38, "castShadow": false }
+          ]
+        }
+      ],
+      "sfx": [{ "type": "camera_shutter", "at": 13 }, { "type": "pop_b", "at": 14, "gain": -4 }, { "type": "pop_soft", "at": 26, "gain": -4 }]
+    }
+  ]
+}

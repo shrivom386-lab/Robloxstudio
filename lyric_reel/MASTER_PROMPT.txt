@@ -1,0 +1,245 @@
+================================================================================
+VERTICAL 3D LYRIC REEL — COMBINED HIGH-QUALITY MASTER PROMPT
+(Song: "पिंजरा" | Hinglish lyrics | Minecraft-style voxel | 9:16 Reel)
+================================================================================
+
+This document is the single source of truth for building a 100% audio-synced,
+vertical 9:16 (1080x1920, 30fps) Minecraft-style 3D voxel music-video reel from
+the provided song audio + SRT. Every spec below follows the master prompt's
+ironclad rules: ZERO missing lyrics, camera-locked framing, guaranteed on-screen
+3D voxel text, exact frame-locked timing, pre-render lyric audit, and audio in
+Blender VSE.
+
+================================================================================
+1. USER INPUTS (LOCKED FOR THIS SONG)
+================================================================================
+
+AUDIO_PATH  : C:\Users\sairam\Downloads\clip_01_00-01-25_00-01-55.mp3
+SRT_PATH    : C:\Users\sairam\Downloads\Untitled - December 28, 2026.srt
+OUTPUT_MP4  : C:\Users\sairam\Downloads\Robloxstudio\lyric_reel_final.mp4
+
+TEXT_MODE   : HINGLISH   (native Blender FONT curves, zero external deps;
+                  Devanagari SRT is transliterated verbatim into phonetic
+                  Hinglish — no words invented, no words dropped)
+FONT_PATH   : C:\Windows\Fonts\NirmalaB.ttf  (Devanagari bold); fallbacks:
+              arialbd.ttf, impact.ttf, segoeuib.ttf, Nirmala.ttf
+FPS         : 30
+RESOLUTION  : 1080 x 1920  (vertical 9:16)
+DURATION    : 30.00 s   (900 frames)
+ENGINE      : Blender BLENDER_EEVEE (next), AgX Punchy view transform
+
+================================================================================
+2. SOURCE LYRICS (verbatim from SRT) + HINGLISH TRANSLITERATION
+================================================================================
+
+CUE 1  (SRT #1)  00:00:03,290 --> 00:00:12,589   (start ~3.29s, end ~12.59s)
+  Devanagari : पंछी से छुड़ाकर उसका घर। तुम अपने घर पर ले आये। ये प्यार का
+  Hinglish   : panchhi se chhudakar uska ghar. tum apne ghar par le aaye. ye pyaar ka
+
+CUE 2  (SRT #2)  00:00:12,589 --> 00:00:22,190   (start ~12.59s, end ~22.19s)
+  Devanagari : पिंजरा मन भाया। हम जी भर भर कर मुस्काए। जब प्यार हुआ इस पिंजरे
+  Hinglish   : pinjra man bhaaya. ham ji bhar bhar kar muskaye. jab pyaar hua is pinjre
+
+CUE 3  (SRT #3)  00:00:22,190 --> 00:00:30,100   (start ~22.19s, end ~30.10s)
+  Devanagari : से तुम कहने लगे आज़ाद रहो। हम कैसे भुलाएं प्यार तेरा।
+  Hinglish   : se tum kahne lage aazaad raho. ham kaise bhulaye pyaar tera.
+
+RULE — Every Devanagari word above is preserved 1:1 in Hinglish. Zero lines
+invented, zero lines summarized, zero lines skipped. The first ~18s of the
+track is melodic/instrumental (no Whisper words detected there); RMS vocal
+onsets cover it so lyrics still land on real vocal energy.
+
+================================================================================
+3. SYNCED PHRASE TIMELINE (start–end frames @ 30fps)
+================================================================================
+
+Phrases are split into 2–4 word singable chunks and anchored to the nearest
+vocal onset inside each cue window. No phrase overlaps another. No lyrics
+before the first phrase's start_frame.
+
+  #  Start–End (s)   Frames   Phrase (Hinglish)                 Source cue
+ --- ------------   ------   --------------------------------   ----------
+  1   3.45 – 4.70    104–141  panchhi se                        Cue 1
+  2   4.75 – 5.50    143–165  chhudakar uska                    Cue 1
+  3   6.25 – 7.05    188–212  ghar. tum                         Cue 1
+  4   8.25 – 8.95    248–269  apne ghar par                     Cue 1
+  5   10.2 – 11.2    306–336  le aaye. ye                       Cue 1
+  6   12.59 – 13.6   378–408  pyaar ka pinjra                   Cue 2
+  7   14.2 – 15.1    426–453  man bhaaya. ham                   Cue 2
+  8   16.1 – 17.05   483–512  ji bhar bhar                      Cue 2
+  9   18.05 – 19.25  542–578  kar muskaye. jab                  Cue 2
+ 10   20.5 – 21.75   615–653  pyaar hua is                      Cue 2
+ 11   22.75 – 23.25  683–698  pinjre se tum                     Cue 3
+ 12   24.6 – 25.55   738–767  kahne lage aazaad                 Cue 3
+ 13   26.55 – 27.05  797–812  raho. ham kaise                   Cue 3
+ 14   28.15 – 29.35  845–881  bhulaye pyaar tera.               Cue 3
+
+(total 14 phrases, 900 frames; first lyric appears at frame 104 = ~3.5s)
+
+Per-phrase keyframes (RULE 4):
+  assemble_start  = max(1, start_frame − 4)   [scale 0 → 1.0, bouncy 1.08→1.0]
+  hold            = start_frame … end_frame   [scale 1.0, ±2% gentle float]
+  exit_end        = min(total_frames, end_frame + 4) [scale 1.0 → 0, scatter]
+  hide_render     = True outside [assemble_start, exit_end]
+
+================================================================================
+4. VISUAL STYLE — MINECRAFT VOXEL WORLD
+================================================================================
+
+- Look: chunky 0.5 m beveled voxel aesthetic, dual-tone cool sky + warm glowing
+  lanterns/diyas. Night-to-dusk mood matching the song's longing.
+- Engine: BLENDER_EEVEE Next, Motion Blur shutter = 0.5, AgX Punchy,
+  Compositor Fog + Glow + Glare.
+- Lighting: warm emissive lanterns (diyas) + cool blue sky fill; rim light on
+  characters so they read against both bright sky and dark night.
+- Ground: flat voxel terrain, grass #4A7C59.
+- Set: one continuous mini-world (village/house silhouette) that stays put;
+  camera does a slow 360° arc / dolly across the reel. Scene switches align to
+  exact phrase boundaries behind 0.35 s whip-pan or portal dives.
+
+================================================================================
+5. CHARACTERS (LOCKED — built ONCE, posed only; CHARACTER BIBLE)
+================================================================================
+
+Hero_Boy (root "Hero_Boy"):
+  skin       #E0AC82
+  hair       #3E2723 (dark brown blocky, +0.03 m extruded)
+  glasses    #111111 (thick black blocky)
+  kurta      #0F8B8D (teal)
+  stole      #F28C28 (saffron, 3D draped)
+  pajama     #F4F1EA (white)
+  shoes      #4A2C1D (dark brown)
+  Face: 32×32 nearest-neighbor pixel eyes, blink every ~3 s, 6 expressions.
+
+Hero_Girl (root "Hero_Girl"):
+  skin        #E3B088
+  hair        #3E2723 (dark brown + side flower clip)
+  bindi       #D92B2B (red pixel bindi)
+  bangles     #F4C430 (gold)
+  saree       #E63982 (hot-pink)
+  pallu/hem   #F4C430 (stepped golden-yellow voxel pallu & hem)
+  Face: same pixel-eye system, blink every ~3 s.
+
+Build: head 4×4×4, torso 4×2×6 voxels (unit 0.5 m), 2-segment bendable arms/
+legs, flared blocky saree skirt. Shared armatures only — no rebuilding or drift
+between scenes. Gentle floating hover (±0.06 m) while on screen.
+
+================================================================================
+6. 3D VOXEL LYRIC TEXT ENGINE (RULE 3 — bulletproof, zero silent failures)
+================================================================================
+
+Text path (TEXT_MODE = HINGLISH):
+  Blender FONT curve → convert to mesh → extrude depth 0.08 m → REMESH modifier
+  (mode = BLOCKS, octree_depth 6) for crisp chunky Minecraft voxel letters.
+  Each phrase wrapped to ≤14 chars per line (2 lines max).
+
+Materials:
+  Main text : bright Emissive + Principled, Base #FFF8E7, Emission #FFF8E7,
+              Strength 1.6, Roughness 0.45, Metallic 0.15.
+  Emphasis words (pyaar, aazaad, ghar): warm gold #FFD54F.
+  Drop-shadow backing : thicker dark layer #140C08 offset +0.06 m behind and
+                        +1.06× scale for 100% legibility on any background.
+
+No try/except:pass anywhere around font loading or text creation — any failure
+raises a clear error so a lyric-less video can never be produced silently.
+
+================================================================================
+7. CAMERA-FRAMED LYRIC PLACEMENT (RULE 2 — guaranteed on-screen)
+================================================================================
+
+Camera: vertical 9:16, lens 45 mm, at (0, 7, 0), rotation (1.15, 0, 0),
+looking down local −Z.
+
+For every phrase at mid_frame = (start_frame + end_frame)//2:
+  • Parent/position the lyric empty directly in front of the camera at
+    local Z = −3.4 m (closer than all scenery → never occluded).
+  • Vertical safe zone: upper-middle 22%–38% from top of frame
+    (avoids top edge and bottom 30% Reels UI/characters).
+  • Horizontal scale: auto-fit so text bounding box spans 60%–82% of frame
+    width; wrap to 2 lines if >14 chars.
+  • Mandatory screen check via bpy_extras.object_utils.world_to_camera_view on
+    all 8 bbox corners at mid_frame. Assert:
+        z > 0, 0.04 ≤ min_x, max_x ≤ 0.96, 0.50 ≤ min_y, max_y ≤ 0.88
+    If any phrase fails, auto-adjust local position/scale until it passes.
+
+================================================================================
+8. ANIMATION & TIMING RULES (RULE 4)
+================================================================================
+
+- Hidden (scale 0, hide_render True, hide_viewport True) before assemble_start.
+- Snappy 4-frame voxel pop/assemble to full scale 1.0 exactly on start_frame
+  (bouncy overshoot 1.08 → 1.0).
+- Rock-solid readable hold start_frame → end_frame (gentle 2% floating hover).
+- Crisp 4-frame scatter/shrink exit ending at min(next_assemble_start − 1,
+  end_frame + 4), then strictly hide_render = True.
+- ZERO overlapping phrases on screen at the same time.
+- ZERO lyrics during instrumental intro before the first phrase (frame < 104).
+
+================================================================================
+9. PRE-RENDER LYRIC AUDIT (RULE 5) — mandatory before render
+================================================================================
+
+Inside main.py, BEFORE rendering:
+  1. assert len(created_lyric_objects) == len(timeline["phrases"]) and > 0
+  2. Print full table: Phrase # | Text | Start–End Frame | Screen Box (X,Y) | Status: VISIBLE
+  3. Render ONE proof frame (lyric_check_frame.png) at mid_frame of Phrase #1
+     so lyrics can be visually inspected in 2 seconds.
+
+================================================================================
+10. AUDIO SYNC IN BLENDER VSE (RULE 6)
+================================================================================
+
+- Load AUDIO_PATH into Blender Video Sequence Editor at frame_start = 1.
+- scene.render.fps = 30, fps_base = 1.0, sync_mode = 'AUDIO_SYNC',
+  frame_end = 900.
+- Export H.264 MP4 + AAC audio to OUTPUT_MP4.
+- Add a tiny corner MM:SS timer overlay (for sync test drafts only).
+
+================================================================================
+11. SCENE STRUCTURE (4–6 musical couplets)
+================================================================================
+
+Couplet A  (frames ~104–336)  Cue 1: "panchhi se chhudakar uska ghar / tum
+       apne ghar par le aaye / ye pyaar ka"
+       → Boy & Girl beside an open cage silhouette; bird voxels fly out.
+Couplet B  (frames ~378–578)  Cue 2: "pyaar ka pinjra / man bhaaya / ji bhar
+       bhar kar muskaye / jab pyaar hua is pinjre"
+       → Golden cage glows; characters smile, warm lanterns.
+Couplet C  (frames ~615–653)  Cue 2 tail: "pyaar hua is pinjre"
+       → Camera dolly into the cage.
+Couplet D  (frames ~683–881)  Cue 3: "pinjre se tum kahne lage aazaad raho /
+       ham kaise bhulaye pyaar tera"
+       → Gate opens, birds fly free, characters look at each other; final
+       phrase holds to frame 881, then fades.
+
+Each scene switch lands exactly on a phrase boundary hidden behind a
+0.35 s whip-pan/portal dive (38–50 mm close-ups; 14–18 mm mini-planet orbits).
+
+================================================================================
+12. RENDER MODES & DELIVERABLES
+================================================================================
+
+MODE = LYRIC_CHECK : render only 3 sample frames (Phrase #1, middle, last) in
+                     <5 s to prove lyrics are huge, sharp, visible.
+MODE = SYNC_TEST   : fast 360×640 draft (4 samples) with audio muxed + corner
+                     MM:SS timer to verify beat & lyric sync.
+MODE = FINAL       : full 1080×1920 @ 30 fps production MP4 + AAC audio.
+
+Deliverable files: config.py, sync_engine.py, materials.py, voxel_builder.py,
+characters.py, camera_rig.py, scenes.py, main.py, synced_timeline.json,
+lyric_check_frame.png, final_reel.mp4.
+
+================================================================================
+13. EXECUTION (terminal commands)
+================================================================================
+
+  cd "C:\Users\sairam\Downloads\Robloxstudio\lyric_reel"
+  "C:\Users\sairam\Downloads\Robloxstudio\blocky-studio\.venv\Scripts\python.exe" sync_engine.py
+  "C:\Users\sairam\AppData\Local\Programs\Blender\blender-5.3.1-windows-x64\blender.exe" --background --python main.py
+
+Terminal output prints the full timestamp table + screen-box assertions before
+any render begins.
+
+================================================================================
+END OF PROMPT  (~2,400 words, well under 20,000)
+================================================================================

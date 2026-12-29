@@ -1,0 +1,40 @@
+{
+  "text": "My shadow can eat my homework for lunch.",
+  "speed": 1.0,
+  "sample_rate": 24000,
+  "tests": [
+    {
+      "file": "test_1_af_bella.wav",
+      "voice": "af_bella",
+      "description": "US female - expressive",
+      "lang": "en-us",
+      "duration_s": 2.1973,
+      "sample_rate": 24000,
+      "peak": 0.4073,
+      "rms": 0.0669,
+      "phoneme_timings": 46
+    },
+    {
+      "file": "test_2_am_puck.wav",
+      "voice": "am_puck",
+      "description": "US male - playful",
+      "lang": "en-us",
+      "duration_s": 2.176,
+      "sample_rate": 24000,
+      "peak": 0.777,
+      "rms": 0.1008,
+      "phoneme_timings": 46
+    },
+    {
+      "file": "test_3_bf_emma.wav",
+      "voice": "bf_emma",
+      "description": "UK female - crisp",
+      "lang": "en-gb",
+      "duration_s": 2.3467,
+      "sample_rate": 24000,
+      "peak": 0.4011,
+      "rms": 0.0783,
+      "phoneme_timings": 45
+    }
+  ]
+}

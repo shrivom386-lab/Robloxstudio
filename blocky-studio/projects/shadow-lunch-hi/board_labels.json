@@ -1,0 +1,182 @@
+[
+ {
+  "n": 1,
+  "id": "s01-homework",
+  "t": 0,
+  "dur": 2.2,
+  "line": "मेरी शैडो मेरा होमवर्क लंच में खा जाती है।",
+  "look": "BEDROOM_DAY",
+  "set": "bedroom",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 2,
+  "id": "s02-shadow-dives",
+  "t": 2.2,
+  "dur": 0.83,
+  "line": "घर पर, वह मेरी",
+  "look": "BEDROOM_DAY",
+  "set": "bedroom",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 3,
+  "id": "s03-maths-slurp",
+  "t": 3.03,
+  "dur": 1.37,
+  "line": "maths कॉपी खा जाती है।",
+  "look": "BEDROOM_DAY",
+  "set": "bedroom",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 4,
+  "id": "s04-school-hall",
+  "t": 4.4,
+  "dur": 0.67,
+  "line": "स्कूल में, वह",
+  "look": "SCHOOL_HALL",
+  "set": "schoolHall",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 5,
+  "id": "s05-detention-slip",
+  "t": 5.07,
+  "dur": 1.13,
+  "line": "detention slip और",
+  "look": "SCHOOL_HALL",
+  "set": "schoolHall",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 6,
+  "id": "s06-principal-wig",
+  "t": 6.2,
+  "dur": 1.83,
+  "line": "principal की wig खा जाती है।",
+  "look": "SCHOOL_HALL",
+  "set": "schoolHall",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 7,
+  "id": "s07-zoo-bus",
+  "t": 8.03,
+  "dur": 1.4,
+  "line": "ज़ू में, वह school bus",
+  "look": "ZOO_DAY",
+  "set": "zooGate",
+  "camera": "wide, push-in 9 %"
+ },
+ {
+  "n": 8,
+  "id": "s08-bus-honk",
+  "t": 9.43,
+  "dur": 0.67,
+  "line": "खा जाती है।",
+  "look": "ZOO_DAY",
+  "set": "zooGate",
+  "camera": "wide, push-in 4 %, shake"
+ },
+ {
+  "n": 9,
+  "id": "s09-moon-earth",
+  "t": 10.1,
+  "dur": 0.83,
+  "line": "चाँद पर, वह पूरी",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 10,
+  "id": "s10-earth-swallowed",
+  "t": 10.93,
+  "dur": 1.17,
+  "line": "Earth खा जाती है।",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 7 %"
+ },
+ {
+  "n": 11,
+  "id": "s11-still-hungry",
+  "t": 12.1,
+  "dur": 1.83,
+  "line": "रुको! उसे अभी भी भूख है।",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 5 %, shake"
+ },
+ {
+  "n": 12,
+  "id": "s12-points-at-kid",
+  "t": 13.93,
+  "dur": 1.27,
+  "line": "वह मेरी तरफ मुड़ती है।",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 3 %"
+ },
+ {
+  "n": 13,
+  "id": "s13-boring-homework",
+  "t": 15.2,
+  "dur": 0.9,
+  "line": "\"होमवर्क बोरिंग है,\"",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 3 %"
+ },
+ {
+  "n": 14,
+  "id": "s14-boring-bubble",
+  "t": 16.1,
+  "dur": 0.77,
+  "line": "वह कहती है।",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "medium"
+ },
+ {
+  "n": 15,
+  "id": "s15-dessert-napkin",
+  "t": 16.87,
+  "dur": 1.2,
+  "line": "\"मुझे dessert चाहिए।\"",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 16,
+  "id": "s16-shows-test",
+  "t": 18.07,
+  "dur": 0.67,
+  "line": "क्या मैं इसे",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 4 %"
+ },
+ {
+  "n": 17,
+  "id": "s17-tongue-test",
+  "t": 18.73,
+  "dur": 0.93,
+  "line": "science test",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "wide, push-in 4 %"
+ },
+ {
+  "n": 18,
+  "id": "s18-should-i-feed-it",
+  "t": 19.67,
+  "dur": 1.5,
+  "line": "खिला दूँ?",
+  "look": "MOON_SPACE",
+  "set": "moonSurface",
+  "camera": "medium, push-in 5 %"
+ }
+]

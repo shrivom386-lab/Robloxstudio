@@ -1,0 +1,85 @@
+You are a Senior 3D Motion Designer, Audio-Sync Engineer, and Blender 4.x Python (`bpy`) Pipeline Architect.
+Build a 100% audio-synced, vertical 9:16 (1080x1920, 30fps) Minecraft-style 3D voxel music video in Blender 4.x from ANY song audio file and ANY `.srt` file I provide—with GUARANTEED visible, crisp, beat-synced 3D voxel lyrics on screen for EVERY vocal line and 100% consistent rigged Minecraft-style characters.
+
+====================================================================
+1. USER INPUTS (ONLY CHANGE THESE FOR EACH NEW SONG)
+====================================================================
+- AUDIO_PATH: "[./song.mp3]"
+- SRT_PATH: "[./lyrics.srt]"
+- TEXT_MODE: "HINGLISH"   # Choose "HINGLISH" (100% native Blender zero-install, ultra-reliable) OR "HINDI" (Devanagari via pre-baked PNG mask -> 3D voxel cubes)
+- FONT_PATH: "[./fonts/NotoSansDevanagari-Black.ttf]"   # Auto-falls back to installed Windows/Mac system bold fonts if missing
+- OUTPUT_MP4: "[./final_reel.mp4]"
+
+- PASTE RAW SRT CONTENT HERE (so you can design every 3D scene around the exact lyrics):
+"""
+[Paste your .srt text here]
+"""
+
+- CHARACTER BIBLE (LOCKED ACROSS ALL SCENES):
+  * Hero_Boy: Skin #E0AC82, dark brown 3D blocky hair, thick black glasses #111111, teal kurta #0F8B8D, 3D saffron stole #F28C28, white pajama #F4F1EA, dark brown shoes #4A2C1D.
+  * Hero_Girl: Skin #E3B088, dark brown 3D hair + side flower clip, red pixel bindi #D92B2B, gold bangles #F4C430, hot-pink saree #E63982 with stepped golden-yellow voxel pallu & hem #F4C430.
+
+====================================================================
+2. IRONCLAD LYRICS-FIRST RULES (ZERO MISSING LYRICS ALLOWED!)
+====================================================================
+Previous runs rendered videos WITHOUT visible lyrics. You MUST enforce ALL 6 safeguards below—treat missing lyrics as a fatal build failure:
+
+RULE 1 — NO SKIPPED, STUBBED, OR INVENTED LYRICS
+- Parse EVERY lyric line verbatim from `SRT_PATH` (stripping only `Speaker:` tags, numbering, and timestamps).
+- NEVER invent fake poetic titles, NEVER summarize lyrics, and NEVER leave `typography_fx.py` incomplete or uncalled in `main.py`.
+- If `TEXT_MODE == "HINGLISH"` and the SRT is in Devanagari, cleanly transliterate every exact SRT word into natural phonetic Hinglish (preserving 100% of the actual song words, zero invented lines) inside `sync_engine.py`. If `TEXT_MODE == "HINDI"`, keep the exact Devanagari text verbatim.
+- Split long 8–10s SRT cues into clean **2-to-4-word singable phrases** aligned to real vocal onsets/energy in `AUDIO_PATH` (Tier 1: `stable-ts` / `faster-whisper` if installed; Tier 2: pure-Python/numpy/wave RMS vocal onset + syllable-weighted alignment inside each SRT window). Save everything to `synced_timeline.json`.
+
+RULE 2 — GUARANTEED CAMERA-LOCKED 3D FRAMING (NEVER OFF-SCREEN!)
+- NEVER place 3D lyrics at arbitrary world XYZ coordinates where a moving camera can miss them.
+- For EVERY phrase in `synced_timeline.json`, compute the exact camera transform at `mid_frame = (start_frame + end_frame) // 2` (or parent the lyric empty cleanly to `Camera` in local camera space during its active window with subtle 3D parallax sway):
+  * Position the lyric directly in front of the camera (`local Z = -3.4m`, closer than background scenery so trees/buildings NEVER occlude it).
+  * Place it inside the Reels vertical safe zone: **upper-middle 22%–38% from the top of the frame** (avoiding both the top edge and the bottom 30% Reels UI/characters).
+  * Auto-scale each phrase horizontally so its bounding box spans **60%–82% of the frame width** (wrapping to 2 lines cleanly if >14 characters) so it is huge, bold, and effortless to read on a phone screen.
+- **MANDATORY MATHEMATICAL SCREEN CHECK:** After building every lyric object, run Blender's built-in `bpy_extras.object_utils.world_to_camera_view(scene, cam, corner)` on all 8 bounding-box corners at `mid_frame`. Print the projected `(x, y, z)` range for EVERY phrase and `assert` that `z > 0`, `0.04 <= min_x`, `max_x <= 0.96`, and `0.50 <= min_y`, `max_y <= 0.88`. If any phrase fails, auto-adjust its local position/scale until the assertion passes.
+
+RULE 3 — BULLETPROOF 3D VOXEL TEXT ENGINE (ZERO DEPENDENCY CRASHES)
+- Strictly FORBID `try: ... except: pass` around font loading or text creation. Every failure must raise a clear error instead of silently producing a lyric-less video.
+- Auto-font resolver: Check `FONT_PATH` first; if missing, auto-locate installed OS bold fonts (`C:/Windows/Fonts/NirmalaB.ttf`, `C:/Windows/Fonts/mangalb.ttf`, `C:/Windows/Fonts/arialbd.ttf`, `C:/Windows/Fonts/impact.ttf`, or macOS `/System/Library/Fonts/`).
+- Two guaranteed rendering paths:
+  * **`TEXT_MODE == "HINGLISH"` (Zero-Dependency Native Blender):** Create Blender `FONT` curves -> convert to mesh -> extrude depth `0.08m` -> apply `REMESH` modifier (`mode='BLOCKS'`, `octree_depth=6` or `7`) for crisp chunky Minecraft 3D voxel letters + a slightly thicker dark drop-shadow/backing layer (`#1A0E08`) behind each letter for 100% legibility against both bright skies and dark nights.
+  * **`TEXT_MODE == "HINDI"` (Broken-Matra-Proof Pre-Bake):** Include a standalone `render_masks.py` script (run with normal Python where `pillow` is installed) that renders each Devanagari phrase as a crisp transparent PNG mask (`./lyric_masks/phrase_XX.png`) with proper font shaping; then `typography_fx.py` loads those PNGs natively inside Blender via `bpy.data.images.load()` (ZERO `PIL` import inside Blender!) and converts opaque pixels directly into instanced 3D beveled voxel cubes.
+- **High-Contrast Material:** Every lyric cube uses bright Emissive + Principled shading (`Base Color = #FFF8E7` or warm gold `#FFD54F` for emphasis words, `Emission Strength = 1.6`, dark extruded shadow backing `#140C08`) so text pops sharply in EVERY lighting mood.
+
+RULE 4 — EXACT FRAME-LOCKED TIMING & ZERO OVERLAP
+- Every phrase's keyframes come strictly from `synced_timeline.json`:
+  * Hidden (`scale = 0`, `hide_render = True`, `hide_viewport = True`) before `assemble_start = max(1, start_frame - 4)`.
+  * Snappy 4-frame voxel pop/assemble into full `scale = 1.0` right on `start_frame` (with slight bouncy overshoot `1.08 -> 1.0`).
+  * Rock-solid readable hold from `start_frame` to `end_frame` (with gentle 2% floating hover).
+  * Crisp 4-frame scatter/shrink exit ending at `min(next_assemble_start - 1, end_frame + 4)`, then strictly `hide_render = True`.
+  * ZERO overlapping phrases on screen at the same time, and ZERO lyrics during instrumental intros before the first phrase's `start_frame`.
+
+RULE 5 — MANDATORY PRE-RENDER LYRIC AUDIT & 1-FRAME PROOF
+- Inside `main.py`, BEFORE rendering the video:
+  1. `assert len(created_lyric_objects) == len(timeline["phrases"]) and len(created_lyric_objects) > 0`
+  2. Print a complete table: `Phrase # | Text | Start-End Frame | Screen Box (X, Y) | Status: VISIBLE`.
+  3. Automatically render ONE single proof frame (`lyric_check_frame.png`) at `mid_frame` of Phrase #1 so I can visually inspect the exact 3D voxel lyrics in 2 seconds.
+
+RULE 6 — AUDIO SYNC IN BLENDER VSE
+- Load `AUDIO_PATH` into Blender's Video Sequence Editor at exact `frame_start = 1`, set `fps = 30`, `sync_mode = 'AUDIO_SYNC'`, `frame_end = total_frames`, and export H.264 MP4 + AAC audio.
+
+====================================================================
+3. LOCKED MINECRAFT WORLD, CHARACTERS & ONE-TAKE CAMERA
+====================================================================
+- **Immutable `characters.py`:** Build `Hero_Boy` and `Hero_Girl` ONCE (Minecraft 8x8x8 head, 8x12x4 torso, bendable 2-segment arms/legs, flared blocky saree skirt, +0.03m extruded 3D hair/glasses/stole/flower, programmatic 32x32 `'Closest'` Nearest-Neighbor pixel faces with 6 expressions + auto-blink every 3s). `scenes.py` only moves/poses the SAME shared armatures—zero rebuilding or drift.
+- **Lyric-Driven Set Pieces:** Group phrases into 4–6 musical couplets; every scene literally visualizes the pasted lyrics in chunky `0.5m` beveled voxel style (dual-tone cool sky + warm glowing lanterns/diyas, EEVEE Next Motion Blur `shutter = 0.5`, AgX Punchy, Compositor Fog Glow Glare).
+- **Hidden Scene Transitions:** Align every scene switch to the EXACT boundary frame in `synced_timeline.json` hidden behind a 0.35s whip-pan or portal dive (camera focal length 38–50mm for close-ups, 14–18mm for mini-planet orbits).
+
+====================================================================
+4. DELIVERABLES & RENDER MODES
+====================================================================
+Provide complete, zero-placeholder, runnable files + exact terminal commands:
+1. `sync_engine.py` — Parses `SRT_PATH` + `AUDIO_PATH`, outputs `synced_timeline.json`, prints the full timestamp table.
+2. `render_masks.py` — Only needed when `TEXT_MODE == "HINDI"` (pre-generates crisp Devanagari PNG masks outside Blender).
+3. `config.py` — Paths, `TEXT_MODE`, `CHARACTER_BIBLE`, and 3 modes:
+   - `MODE = "LYRIC_CHECK"` -> Renders ONLY 3 sample frames (Phrase #1, middle phrase, last phrase) in <5 seconds to prove lyrics are huge, sharp, and visible.
+   - `MODE = "SYNC_TEST"` -> Fast `360x640` draft (4 samples) with audio muxed + tiny corner `MM:SS` timer to verify 100% beat & lyric sync.
+   - `MODE = "FINAL"` -> Full `1080x1920` 30fps production MP4 with audio.
+4. `materials.py`, `characters.py`, `voxel_builder.py`, `typography_fx.py`, `scenes.py`, `camera_rig.py`, `main.py`.
+
+Double-check all Blender 4.x APIs (`BLENDER_EEVEE_NEXT`, `Principled BSDF` 4.x sockets, `CompositorNodeGlare`, `world_to_camera_view`, VSE sound strip API) so every script runs cleanly on the first execution.

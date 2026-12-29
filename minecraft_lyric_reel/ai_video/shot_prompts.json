@@ -1,0 +1,47 @@
+{
+  "style_block": "3D blocky voxel Minecraft-style animation, stylized cubic characters with clean soft textures, Indian village at night, deep indigo sky with square pixel stars and a large blocky moon, stepped voxel hills, warm golden lantern glow, palette of indigo night blue, teal, saffron orange, rose pink, gold and amber, 35mm lens feel, dreamy romantic hopeful mood, crisp clean detail, soft volumetric glow, high quality, coherent composition.",
+  "negative_block": "no on-screen text, no captions, no subtitles, no watermark, no logo, no extra limbs, no warped faces, no flicker, no morphing, no realistic humans, no photoreal, no inconsistent outfits, no blurry frames",
+  "anchors": "Same blocky voxel characters and style as the reference image: Hero_Boy (blocky young Indian man, warm tan skin, dark brown blocky hair, black rectangular glasses, teal kurta with saffron-orange stole down the chest, white pajama, brown shoes) and Hero_Girl (blocky young Indian woman, warm tan skin, long dark brown blocky hair with an orange flower clip, small red bindi, rose-pink saree with gold border and gold pallu, gold bangles).",
+  "shots": [
+    {
+      "id": 1,
+      "name": "cage_on_branch",
+      "time": "0.0-6.0s",
+      "lyric_cue": "intro / panchhi se",
+      "keyframe_prompt": "Vertical 9:16 frame. Wide vertical composition looking up at a big lantern-lit tree branch over a voxel village street at night. An ornate glowing golden voxel birdcage shaped like a lantern hangs from the branch, with a small glowing golden voxel bird perched inside. Hero_Girl stands below looking up at the cage with a hopeful gentle smile. Background: stepped voxel hills, indigo sky with square pixel stars and a large blocky moon, hanging warm amber lanterns and distant glowing sky lanterns. {style} No text, no watermark.",
+      "video_prompt": "Animate this image: slow gentle camera push-in toward the golden voxel birdcage hanging on the lantern-lit branch. The golden voxel bird flutters its tiny cubic wings inside the cage, the cage sways slightly, warm lantern halos shimmer, square stars twinkle softly, the girl below smiles and looks up. Smooth stable motion, preserve character identity, outfits, colors and composition. No morphing, no flicker, no text."
+    },
+    {
+      "id": 2,
+      "name": "bird_freed",
+      "time": "6.0-12.0s",
+      "lyric_cue": "chhurakar uska ghar / tum apne ghar par le aaye / ye pyaar ka",
+      "keyframe_prompt": "Vertical 9:16 frame. A small glowing golden voxel bird flies free with spread cubic wings across the starry indigo sky, passing in front of a large blocky moon. The open golden voxel birdcage hangs behind on a lantern-lit tree branch at lower left. Below on a voxel rooftop, Hero_Boy and Hero_Girl look up at the flying bird with joyful smiles, holding hands. Glowing sky lanterns drift upward. {style} No text, no watermark.",
+      "video_prompt": "Animate this image: the glowing golden voxel bird flies out and upward across the starry sky in front of the blocky moon, cubic wings flapping smoothly; camera slowly tilts up to follow it. The two blocky characters on the rooftop look up and smile, sky lanterns drift upward slowly. Smooth natural motion, stable characters, no morphing, no flicker, no text."
+    },
+    {
+      "id": 3,
+      "name": "terrace_laughter",
+      "time": "12.0-18.0s",
+      "lyric_cue": "pinjra man bhaya / hum ji bhar kar muskaye",
+      "keyframe_prompt": "Vertical 9:16 frame. Cozy terrace of a voxel Indian home at night. Hero_Boy and Hero_Girl sit side by side on a rooftop bench, laughing warmly together. Beside them on a low table glows the golden voxel birdcage lantern with the small golden voxel bird perched happily on top of the cage. Hanging amber lanterns, marigold string lights, stepped voxel hills, indigo sky with square pixel stars and a blocky moon. {style} No text, no watermark.",
+      "video_prompt": "Animate this image: gentle slow camera arc around the rooftop terrace. Hero_Boy and Hero_Girl laugh and smile warmly at each other; the golden voxel bird hops and flutters its wings on top of the glowing golden birdcage lantern; hanging amber lanterns sway softly, square stars twinkle. Smooth stable motion, preserve identities and outfits, no morphing, no flicker, no text."
+    },
+    {
+      "id": 4,
+      "name": "close_two_shot",
+      "time": "18.0-24.0s",
+      "lyric_cue": "jab pyaar hua is pinjre / se tum kahne lage",
+      "keyframe_prompt": "Vertical 9:16 frame. Close romantic two-shot: Hero_Boy (teal kurta, saffron stole, black rectangular glasses, dark brown blocky hair) and Hero_Girl (rose-pink saree with gold pallu, orange flower clip, red bindi, gold bangles) look into each other's eyes smiling warmly. Between them in the foreground glows the golden voxel birdcage lantern with the small golden voxel bird perched on it. Fireflies and soft warm bokeh glow, hanging amber lanterns behind them, indigo night sky with square pixel stars. {style} No text, no watermark.",
+      "video_prompt": "Animate this image: slow gentle push-in on the close two-shot. Hero_Boy and Hero_Girl gaze at each other and smile warmly, a soft blink and small head tilt; the golden voxel bird on the cage lantern flutters its wings; fireflies and warm bokeh drift softly around them. Smooth stable motion, preserve faces, glasses, outfits, colors, no morphing, no flicker, no text."
+    },
+    {
+      "id": 5,
+      "name": "free_flight_finale",
+      "time": "24.0-30.0s",
+      "lyric_cue": "aazaad raho / hum kaise bhulayen pyaar tera",
+      "keyframe_prompt": "Vertical 9:16 frame. A small glowing golden voxel bird flies free high across the huge blocky moon and starry indigo sky, cubic wings spread wide. Below on a voxel rooftop Hero_Boy and Hero_Girl stand close together, hands raised releasing glowing sky lanterns, watching the bird fly away with tender smiles. Stepped voxel hills, hanging amber lanterns, warm amber glow, wide dreamy night vista. {style} No text, no watermark.",
+      "video_prompt": "Animate this image: slow camera pull-back. The golden voxel bird flies freely upward across the huge blocky moon with graceful cubic wing flaps; glowing sky lanterns rise slowly into the starry indigo night; the couple on the rooftop watch it go, hands raised, smiling tenderly. Smooth stable motion, preserve identities and outfits, no morphing, no flicker, no text."
+    }
+  ]
+}
